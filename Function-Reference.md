@@ -46,6 +46,20 @@ Generated automatically from Doxygen-style docblocks in `.cpp` files.
   - MessageBucket keyed by CELL id containing anchor geometry and pose
 - - -
 
+## 📄 cell_cell_interaction.cpp
+
+### 🔹 [cell_cell_interaction](https://github.com/cborau/cellfoundry/blob/master/cell_cell_interaction.cpp)
+**Type:** `agent`  
+**Source:** [Open cell_cell_interaction.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_cell_interaction.cpp)
+
+- 🔸 **Purpose:** Compute short-range CELL-CELL mechanics with strong contact repulsion and weak finite-range adhesion shell (soft cohesion) to promote aggregate compactness while allowing escape under other motility cues.
+- ⬇️ **Inputs:**
+  - cell_spatial_location_message (spatial neighbors)
+  - Environment interaction parameters
+- ⬆️ **Outputs:**
+  - Per-cell interaction velocity contribution (cc_dv*) [um/s]
+- - -
+
 ## 📄 cell_ecm_interaction_metabolism.cpp
 
 ### 🔹 [cell_ecm_interaction_metabolism](https://github.com/cborau/cellfoundry/blob/master/cell_ecm_interaction_metabolism.cpp)
@@ -59,6 +73,20 @@ Generated automatically from Doxygen-style docblocks in `.cpp` files.
 - ⬆️ **Outputs:**
   - Updated CELL species amounts/concentrations
   - Atomic updates to ECM concentration macro-property (C_SP_MACRO)
+- - -
+
+## 📄 cell_fnode_repulsion.cpp
+
+### 🔹 [cell_fnode_repulsion](https://github.com/cborau/cellfoundry/blob/master/cell_fnode_repulsion.cpp)
+**Type:** `agent`  
+**Source:** [Open cell_fnode_repulsion.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_fnode_repulsion.cpp)
+
+- 🔸 **Purpose:** Prevent CELL centers from approaching FNODE points closer than an exclusion distance by adding a short-range repulsive velocity component.
+- ⬇️ **Inputs:**
+  - fnode_spatial_location_message (spatial neighbors)
+  - Environment interaction parameters
+- ⬆️ **Outputs:**
+  - Per-cell FNODE interaction velocity contribution (cf_dv*) [um/s]
 - - -
 
 ## 📄 cell_focad_update.cpp
