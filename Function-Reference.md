@@ -242,7 +242,7 @@ Generated automatically from Doxygen-style docblocks in `.cpp` files.
 **Type:** `agent`  
 **Source:** [Open cell_move.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_move.cpp)
 
-- 🔸 **Purpose:** Update CELL velocity/orientation-driven migration by combining Brownian, chemotactic, and durotactic components, then advance position.
+- 🔸 **Purpose:** Update CELL velocity/orientation-driven migration by combining Brownian, chemotactic, chemokinetic and durotactic components, then advance position.
 - ⬇️ **Inputs:**
   - CELL kinematic state, stress/strain eigensystem, chemotaxis sensitivities
   - Environment controls for chemotaxis/durotaxis and timestep
