@@ -509,6 +509,18 @@ Generated automatically from Doxygen-style docblocks in `.cpp` files.
   - MessageBucket record for direct id-based neighbor access
 - - -
 
+## 📄 fnode_bucket_location_data_postmove.cpp
+
+### 🔹 [fnode_bucket_location_data_postmove](https://github.com/cborau/cellfoundry/blob/master/fnode_bucket_location_data_postmove.cpp)
+**Type:** `agent`  
+**Source:** [Open fnode_bucket_location_data_postmove.cpp](https://github.com/cborau/cellfoundry/blob/master/fnode_bucket_location_data_postmove.cpp)
+
+- 🔸 **Purpose:** Broadcast FNODE post-move positions into a dedicated bucket message list. This runs after fnode_move in L8 so that focad_move can read the current-step FNODE position instead of the stale L1 pre-move data.
+- 📝 **Notes:**
+  - This is a lightweight version of fnode_bucket_location_data that only
+  - carries the variables needed by focad_move (position and velocity).
+- - -
+
 ## 📄 fnode_cell_repulsion.cpp
 
 ### 🔹 [fnode_cell_repulsion](https://github.com/cborau/cellfoundry/blob/master/fnode_cell_repulsion.cpp)
