@@ -333,7 +333,7 @@ Generated automatically from Doxygen-style docblocks in `.cpp` files.
 **Type:** `agent`  
 **Source:** [Open ecm_Dsp_update.cpp](https://github.com/cborau/cellfoundry/blob/master/ecm_Dsp_update.cpp)
 
-- 🔸 **Purpose:** Compute local FNODE crowding around each ECM voxel and downscale diffusion coefficients to represent heterogeneous transport in dense regions.
+- 🔸 **Purpose:** Compute local FNODE crowding around each ECM voxel and downscale diffusion coefficients to represent heterogeneous transport in dense regions. Only called if HETEROGENEOUS_DIFFUSION is true in the model config.
 - ⬇️ **Inputs:**
   - Spatial FNODE messages around each ECM position
   - Environment controls: equilibrium distance, average voxel density
