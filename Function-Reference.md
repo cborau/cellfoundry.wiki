@@ -97,6 +97,68 @@ Generated automatically from Doxygen-style docblocks in `.cpp` files.
   - Per-cell interaction velocity contribution (cc_dv*) [um/s]
 - - -
 
+## 📄 cell_contact_stress_update.cpp
+
+### 🔹 [ccs_clampf](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_contact_stress_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+
+- 🔸 **Purpose:** Clamps a scalar to the closed interval [lo, hi].
+- - -
+
+### 🔹 [ccs_safeInv](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_contact_stress_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+
+- 🔸 **Purpose:** Returns 1/x when |x| > eps, otherwise returns 0.
+- - -
+
+### 🔹 [ccs_normalize3](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_contact_stress_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+
+- 🔸 **Purpose:** Normalizes a 3D vector in-place; if near-zero, sets a default unit vector.
+- - -
+
+### 🔹 [ccs_swapf](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_contact_stress_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+
+- 🔸 **Purpose:** Swaps two floats by reference.
+- - -
+
+### 🔹 [ccs_swap_col3](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_contact_stress_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+
+- 🔸 **Purpose:** Swaps two columns of a 3x3 matrix (used for eigenvector column reordering).
+- - -
+
+### 🔹 [ccs_eig_sym_3x3](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_contact_stress_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+
+- 🔸 **Purpose:** Jacobi eigendecomposition for a real symmetric 3x3 matrix.
+- - -
+
+### 🔹 [cell_contact_stress_update](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+**Type:** `agent`  
+**Source:** [Open cell_contact_stress_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_contact_stress_update.cpp)
+
+- 🔸 **Purpose:** Computes nucleus stress from contact-derived stresslet accumulators
+- ⬇️ **Inputs:**
+  - cc_S_*, cf_S_*, cl_S_*  (agent variables, written each step)
+  - eps_*                   (persistent viscoelastic strain state)
+  - nucleus_radius, cell_type, orx/y/z
+  - Environment: NUCLEUS_E, NUCLEUS_NU, NUCLEUS_TAU, NUCLEUS_EPS_CLAMP,
+- ⬆️ **Outputs:**
+  - sig_*        (stress tensor, fresh each step)
+  - eps_*        (viscoelastic strain, evolved each step)
+  - sig_eig_*    (principal stresses + eigenvectors)
+  - eps_eig_*    (principal strains + eigenvectors)
+  - orx/y/z      (cell orientation, updated when INCLUDE_ORIENTATION_ALIGN)
+- - -
+
 ## 📄 cell_cycle.cpp
 
 ### 🔹 [vec3Div](https://github.com/cborau/cellfoundry/blob/master/cell_cycle.cpp)
@@ -184,56 +246,11 @@ Generated automatically from Doxygen-style docblocks in `.cpp` files.
 
 ## 📄 cell_focad_update.cpp
 
-### 🔹 [clampf](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-**Type:** `helper`  
-**Source:** [Open cell_focad_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-
-- 🔸 **Purpose:** Clamps a scalar to the closed interval [lo, hi].
-- - -
-
-### 🔹 [safeInv](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-**Type:** `helper`  
-**Source:** [Open cell_focad_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-
-- 🔸 **Purpose:** Returns 1/x when |x| > eps, otherwise returns 0.
-- - -
-
-### 🔹 [normalize3](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-**Type:** `helper`  
-**Source:** [Open cell_focad_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-
-- 🔸 **Purpose:** Normalizes a 3D vector in-place; if near-zero, sets a default unit vector.
-- - -
-
-### 🔹 [swapf](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-**Type:** `helper`  
-**Source:** [Open cell_focad_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-
-- 🔸 **Purpose:** Swaps two floats by reference.
-- - -
-
-### 🔹 [swap_col3](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-**Type:** `helper`  
-**Source:** [Open cell_focad_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-
-- 🔸 **Purpose:** Swaps two columns of a 3x3 matrix (used for eigenvector column reordering).
-- - -
-
-### 🔹 [eig_sym_3x3](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-**Type:** `helper`  
-**Source:** [Open cell_focad_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
-
-- 🔸 **Purpose:** Jacobi eigendecomposition for a real symmetric 3x3 matrix:
-- ⬆️ **Outputs:**
-  - Eigenvalues l1, l2, l3
-  - Corresponding eigenvectors (v1, v2, v3)
-- - -
-
 ### 🔹 [cell_focad_update](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
 **Type:** `agent`  
 **Source:** [Open cell_focad_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_focad_update.cpp)
 
-- 🔸 **Purpose:** Reads all focal adhesion (FOCAD) messages in a bucket keyed by this cell id.
+- 🔸 **Purpose:** Accumulates the FOCAD stresslet tensor from focal adhesion anchor forces
 - - -
 
 ## 📄 cell_lumen_interaction.cpp
@@ -305,6 +322,70 @@ Generated automatically from Doxygen-style docblocks in `.cpp` files.
   - Species arrays: k_consumption, k_production, k_reaction, C_sp, M_sp
 - ⬆️ **Outputs:**
   - MessageSpatial3D record for nearby agent queries
+- - -
+
+## 📄 cell_stress_state_update.cpp
+
+### 🔹 [ccs_clampf](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_stress_state_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+
+- 🔸 **Purpose:** Clamps a scalar to the closed interval [lo, hi].
+- - -
+
+### 🔹 [ccs_safeInv](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_stress_state_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+
+- 🔸 **Purpose:** Returns 1/x when |x| > eps, otherwise returns 0.
+- - -
+
+### 🔹 [ccs_normalize3](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_stress_state_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+
+- 🔸 **Purpose:** Normalizes a 3D vector in-place; if near-zero, sets a default unit vector.
+- - -
+
+### 🔹 [ccs_swapf](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_stress_state_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+
+- 🔸 **Purpose:** Swaps two floats by reference.
+- - -
+
+### 🔹 [ccs_swap_col3](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_stress_state_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+
+- 🔸 **Purpose:** Swaps two columns of a 3x3 matrix (used for eigenvector column reordering).
+- - -
+
+### 🔹 [ccs_eig_sym_3x3](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+**Type:** `helper`  
+**Source:** [Open cell_stress_state_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+
+- 🔸 **Purpose:** Jacobi eigendecomposition for a real symmetric 3x3 matrix.
+- - -
+
+### 🔹 [cell_stress_state_update](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+**Type:** `agent`  
+**Source:** [Open cell_stress_state_update.cpp](https://github.com/cborau/cellfoundry/blob/master/cell_stress_state_update.cpp)
+
+- 🔸 **Purpose:** Unified constitutive pipeline for ALL nucleus stress sources.
+- ⬇️ **Inputs:**
+  - focad_S_*, cc_S_*, cf_S_*, cl_S_*   (agent stresslet accumulators)
+  - eps_*                                (persistent viscoelastic strain)
+  - nucleus_radius, x, y, z, cell_type, orx/y/z
+  - u_ref_x_i/y_i/z_i                   (reference anchor directions, if FA)
+  - Environment: NUCLEUS_E, NUCLEUS_NU, NUCLEUS_TAU, NUCLEUS_EPS_CLAMP,
+- ⬆️ **Outputs:**
+  - sig_*         (stress tensor)
+  - eps_*         (updated viscoelastic strain)
+  - sig_eig_*     (principal stresses + eigenvectors)
+  - eps_eig_*     (principal strains + eigenvectors)
+  - orx/y/z       (updated orientation when INCLUDE_ORIENTATION_ALIGN)
+  - x_i/y_i/z_i  (anchor positions, when INCLUDE_FOCAL_ADHESIONS)
 - - -
 
 ## 📄 ecm_Csp_update.cpp
